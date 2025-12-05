@@ -1,0 +1,21 @@
+server:
+    tomcat:
+        threads:
+            min-spare: 20
+spring:
+    application:
+        name: file-batch-importer
+    datasource:
+        url: jdbc:postgresql://localhost:5432/addresses
+        username: postgres
+        password: example
+        driver-class-name: org.postgresql.Driver
+    batch:
+        jdbc:
+            initialize-schema: always
+            schema: classpath:org/springframework/batch/core/schema-postgresql.sql
+    jpa:
+        hibernate:
+            ddl-auto: update
+        show-sql: true
+        open-in-view: false

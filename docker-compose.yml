@@ -1,0 +1,13 @@
+name: 'batch-importer'
+services:
+    db:
+        container_name: db
+        image: postgres
+        restart: always
+        shm_size: 128mb
+        ports:
+            - "5432:5432"
+        environment:
+            POSTGRES_PASSWORD: example
+        volumes:
+            - ./.docker/postgres:/docker-entrypoint-initdb.d
